@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memoria relámpago · Juano Labs</title>
+<link rel="stylesheet" href="app.css">
+<style>
+.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:1rem 0}.memory-grid button{position:relative;isolation:isolate;min-height:6.25rem;font-weight:700;transition:transform .12s,box-shadow .12s}.memory-grid button span{display:block}.memory-grid .shape{font-size:1.85rem;line-height:1.2}.memory-grid button:after{content:'';position:absolute;z-index:-1;inset:0;border-radius:inherit;border:3px solid var(--tile);opacity:.6}.memory-grid button.flash{color:#10101a;background:var(--tile);transform:scale(1.035);outline:3px solid currentColor;outline-offset:2px}.memory-grid button.flash:after{opacity:0}.memory-grid button[aria-disabled=true]{cursor:default}.memory-meta,.memory-actions{display:flex;gap:.6rem 1.1rem;flex-wrap:wrap;align-items:center;margin:.8rem 0}.memory-status{min-height:3rem}.memory-hint{font-size:.9rem}.memory-share{width:100%;min-height:3.4rem}[hidden]{display:none}button:focus-visible{outline:3px solid currentColor;outline-offset:3px}@media(prefers-reduced-motion:reduce){.memory-grid button{transition:none}.memory-grid button.flash{transform:none}}
+</style>
+<script defer src="juego.js"></script>
+</head>
+<body><main class="shell">
+<header class="top"><a href="https://juano-labs.juano-xd-gl.chatgpt.site/">← Juano Labs</a><h1>Memoria relámpago</h1><p>Mira la secuencia de símbolos y repítela en el mismo orden. Se añade uno en cada ronda.</p></header>
+<section class="panel" aria-labelledby="titulo-juego">
+<h2 id="titulo-juego">Recuerda el orden</h2>
+<div class="memory-meta"><strong id="ronda">Ronda 1</strong><strong id="puntos">Puntuación: 0</strong></div>
+<div class="actions memory-actions"><button type="button" id="inicio">Empezar</button><button type="button" id="reinicio" hidden>Reiniciar</button><label><input type="checkbox" id="lento"> Mostrar más despacio</label></div>
+<p class="result memory-status" id="estado" role="status" aria-live="polite">Pulsa Empezar para ver la primera secuencia.</p>
+<div id="tablero" class="memory-grid field" aria-label="Símbolos del juego">
+<button type="button" data-id="0" style="--tile:#facd6a" aria-disabled="true" aria-label="1, estrella"><span class="shape" aria-hidden="true">★</span><span>1 · Estrella</span></button>
+<button type="button" data-id="1" style="--tile:#b7a2ff" aria-disabled="true" aria-label="2, luna"><span class="shape" aria-hidden="true">☾</span><span>2 · Luna</span></button>
+<button type="button" data-id="2" style="--tile:#77dabe" aria-disabled="true" aria-label="3, onda"><span class="shape" aria-hidden="true">≋</span><span>3 · Onda</span></button>
+<button type="button" data-id="3" style="--tile:#ffa3b6" aria-disabled="true" aria-label="4, diamante"><span class="shape" aria-hidden="true">◆</span><span>4 · Diamante</span></button>
+</div>
+<div id="resumen" hidden>
+<div class="actions memory-actions"><button type="button" id="copiar">Copiar resultado</button></div>
+<textarea readonly id="texto" class="memory-share" aria-label="Resultado para compartir" hidden></textarea><p id="copia" role="status"></p>
+<p><a href="https://www.instagram.com/diegx_xd_gl/" rel="noopener noreferrer" target="_blank">Sigue los próximos retos: @diegx_xd_gl</a></p>
+</div>
+<p class="memory-hint">Puedes jugar con las teclas 1, 2, 3 y 4 o con los botones.</p>
+</section>
+</main></body></html>
