@@ -1,17 +1,11 @@
-# Memoria relámpago
+# Flash Memory
 
-Un juego de memoria con secuencias de símbolos.
+Watch a sequence and replay it with buttons or the keyboard. Each round adds a symbol.
 
-[Probar la demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/memoria-relampago/index.html) · [Ver Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
+[Try the live demo](https://juano-labs.juano-xd-gl.chatgpt.site/apps/memoria-relampago/) · [Juano Labs](https://juano-labs.juano-xd-gl.chatgpt.site/)
 
-## Cómo usarlo
+## Run it locally
 
-Pulsa **Empezar**, mira la secuencia y repítela con los botones o las teclas del 1 al 4. Puedes mostrar la secuencia más despacio y copiar tu resultado.
+From this folder, run `python3 -m http.server 8080` and open http://localhost:8080/. No package install or API key is needed.
 
-## Cómo ejecutarlo
-
-Sirve esta carpeta con cualquier servidor de archivos estáticos y abre index.html. Por ejemplo, ejecuta python -m http.server 8000 desde esta carpeta y abre http://localhost:8000. No hay paso de compilación ni dependencias externas. Si activas GitHub Pages, selecciona la rama principal y la carpeta raíz (/).
-
-## Juano Labs
-
-[Instagram · @diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)
+Made something cool? Tag **[@diegx_xd_gl](https://www.instagram.com/diegx_xd_gl/)** on Instagram.

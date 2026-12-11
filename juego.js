@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const el=Object.fromEntries(['ronda','puntos','inicio','reinicio','lento','estado','tablero','resumen','copiar','copia','texto'].map(id=>[id,$(id)]));
 const tiles=[...el.tablero.querySelectorAll('button')];
-const names=['Estrella','Luna','Onda','Diamante'];
+const names=['Star','Moon','Wave','Diamond'];
 let run=0,ronda=1,puntos=0, paso=0, secuencia=[], phase='idle', timer=new Set(), pulseTimer=0;
 const maxRondas=8;
 function later(ms,fn){
@@ -17,8 +17,8 @@ function phaseTo(val){
  phase=val;tiles.forEach(b=>b.setAttribute('aria-disabled',String(val!=='play')));
 }
 function update(){
- el.ronda.textContent='Ronda '+ronda+' de '+maxRondas;
- el.puntos.textContent='Puntuación: '+puntos;
+ el.ronda.textContent='Round '+ronda+' of '+maxRondas;
+ el.puntos.textContent='Score: '+puntos;
 }
 function newTile(){return Math.floor(Math.random()*tiles.length);}
 function flash(i){
@@ -27,17 +27,17 @@ function flash(i){
 function show(){
  clear();phaseTo('watch');paso=0;const thisRun=run;
  const hold=el.lento.checked?980:650,gap=el.lento.checked?430:250;
- el.estado.textContent='Observa. Empieza en un momento.';
+ el.estado.textContent='Watch closely. The pattern is about to start.';
  secuencia.forEach((n,j)=>{
   later(580+j*(hold+gap),()=>{
    if(thisRun!==run)return;
-   flash(n);el.estado.textContent=(j+1)+' de '+secuencia.length+': '+names[n]+'.';
+   flash(n);el.estado.textContent=(j+1)+' of '+secuencia.length+': '+names[n]+'.';
   });
   later(580+j*(hold+gap)+hold,()=>{tiles[n].classList.remove('flash');});
  });
  later(580+secuencia.length*(hold+gap),()=>{
   if(thisRun!==run)return;
-  phaseTo('play');el.estado.textContent='Tu turno. Repite los '+secuencia.length+' símbolos.';tiles[0].focus();
+  phaseTo('play');el.estado.textContent='Your turn. Repeat all '+secuencia.length+' symbols.';tiles[0].focus();
  });
 }
 function start(){
@@ -47,8 +47,8 @@ function start(){
 }
 function end(won){
  clear();phaseTo('end');el.resumen.hidden=false;
- const total=puntos===1?'1 ronda completada':puntos+' rondas completadas';
- el.estado.textContent=won?'¡Memoria impecable! '+total+'.':'Fin del juego: '+total+'.';
+ const total=puntos===1?'1 round completed':puntos+' rounds completed';
+ el.estado.textContent=won?'Perfect memory! '+total+'.':'Game over: '+total+'.';
  el.reinicio.focus();
 }
 function pick(i){
@@ -56,16 +56,16 @@ function pick(i){
  clearTimeout(pulseTimer);flash(i);pulseTimer=setTimeout(()=>tiles[i].classList.remove('flash'),150);
  if(i!==secuencia[paso]){end(false);return;}
  paso++;
- if(paso<secuencia.length){el.estado.textContent='Correcto: '+paso+' de '+secuencia.length+' símbolos.';return;}
+ if(paso<secuencia.length){el.estado.textContent='Correct: '+paso+' of '+secuencia.length+' symbols.';return;}
  puntos++;update();
  if(ronda>=maxRondas){end(true);return;}
- phaseTo('pause');el.estado.textContent='¡Ronda completa! Date un momento antes de la siguiente.';
+ phaseTo('pause');el.estado.textContent='Round complete! Get ready for the next one.';
  later(1000,()=>{ronda++;secuencia.push(newTile());update();show();});
 }
 async function share(){
- const text='Memoria relámpago · Juano Labs. Completé '+puntos+' de '+maxRondas+' rondas. ¿Puedes superarme? @diegx_xd_gl';
- try{await navigator.clipboard.writeText(text);el.copia.textContent='Resultado copiado.';}
- catch{el.texto.hidden=false;el.texto.value=text;el.texto.select();el.copia.textContent='Seleccioné el resultado para que puedas copiarlo.';}
+ const text='Flash Memory · Juano Labs. I completed '+puntos+' of '+maxRondas+' rounds. Can you beat my score? @diegx_xd_gl';
+ try{await navigator.clipboard.writeText(text);el.copia.textContent='Score copied.';}
+ catch{el.texto.hidden=false;el.texto.value=text;el.texto.select();el.copia.textContent='Your score is selected and ready to copy.';}
 }
 el.inicio.addEventListener('click',start);el.reinicio.addEventListener('click',start);el.copiar.addEventListener('click',share);
 tiles.forEach((b,i)=>b.addEventListener('click',()=>pick(i)));
